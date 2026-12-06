@@ -9,6 +9,7 @@ async function filesUnder(relative) {
   const out = []
   async function walk(url) {
     for (const entry of await readdir(url, { withFileTypes: true })) {
+      if (entry.isSymbolicLink() || ['node_modules', '.nuxt', '.output', 'dist'].includes(entry.name)) continue
       const child = new URL(entry.name + (entry.isDirectory() ? '/' : ''), url)
       if (entry.isDirectory()) await walk(child)
       else out.push(child)

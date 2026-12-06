@@ -1,0 +1,14 @@
+:root { color: #0f172a; background: #f8fafc; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 80rem; margin: 0 auto; padding: 1rem; border-bottom: 1px solid #e2e8f0; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1rem; color: #475569; font-size: .9rem; }
+.site-brand { font-weight: 700; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1px solid #cbd5e1; border-radius: .6rem; padding: .45rem .75rem; background: #fff; color: #334155; cursor: pointer; }
+.btn:hover { border-color: #64748b; }
+.ui-collapse { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .2s ease; }
+.ui-collapse.is-open { grid-template-rows: 1fr; }
+.ui-collapse > div { min-height: 0; }
+.hint { margin: .5rem 0 0; color: #64748b; font-size: .8rem; }
+@media (max-width: 42rem) { .site-header { align-items: flex-start; flex-direction: column; } }

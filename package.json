@@ -1,0 +1,13 @@
+{
+  "name": "madouai-tools",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Open-source source export for the MadouAI public tools",
+  "type": "module",
+  "scripts": {
+    "check:exclusions": "node --test tests/exclusions.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

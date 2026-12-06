@@ -46,3 +46,11 @@ npm run check:exclusions
 ## 令牌与部署安全
 
 GitHub 访问令牌只用于仓库认证，不属于源码配置，也没有提交到仓库。部署邮箱取件后端时，请通过环境变量或密钥管理器提供 Microsoft、Gmail 和代理配置，不要把 refresh token、应用专用密码或其他授权信息写入前端构建产物。
+
+前端独立构建：
+
+```bash
+cd src/web
+pnpm install
+pnpm build
+```

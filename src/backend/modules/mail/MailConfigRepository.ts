@@ -1,21 +1,16 @@
-import { eq, sql } from 'drizzle-orm'
+import { inject } from '@hazejs/core'
 
-import { Repository } from '~/app/support/database.ts'
+import { AppEnv } from '~/app/support/container.ts'
 
-import { settings } from '../setting/setting.model.ts'
+/** Mail transport settings are read-only in the standalone API. Configure them with MAIL_CONFIG_JSON. */
+export class MailConfigRepository {
+  private readonly env = inject(AppEnv)
 
-const KEY = 'mail'
-
-export class MailConfigRepository extends Repository {
   async read(): Promise<unknown> {
-    const [row] = await this.db.select({ value: settings.value }).from(settings).where(eq(settings.key, KEY))
-    return row?.value
-  }
-
-  async write(value: unknown): Promise<void> {
-    await this.db
-      .insert(settings)
-      .values({ key: KEY, value })
-      .onConflictDoUpdate({ target: settings.key, set: { value: sql`excluded.value`, updatedAt: new Date() } })
+    try {
+      return JSON.parse(this.env.MAIL_CONFIG_JSON)
+    } catch {
+      return {}
+    }
   }
 }

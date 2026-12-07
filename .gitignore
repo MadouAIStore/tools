@@ -6,3 +6,4 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+/src/backend/.haze/build.json

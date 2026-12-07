@@ -13,7 +13,7 @@ Claude IP 风险检测及其专用前端、后端接口、组件和文案不在�
 
 `src/web/app` 保存 Nuxt 页面、组件、解析器、TOTP 实现和工具 API 客户端。`src/backend/modules` 保存 Haze 后端的 AI 重置同步、Microsoft OAuth/Graph、Gmail IMAP、邮件解析和工具路由。`src/backend/database` 保存 AI 重置同步所需的迁移与 schema 导出。
 
-代码按站点原有模块边界提取。前端文件使用 Nuxt 自动导入、`@nuxt/icon` 和宿主站点的样式变量，后端文件使用 HazeJS、Drizzle ORM 以及原站点的 `app/support` 容器、数据库和 HTTP 层。将这些目录合并到对应的 Nuxt/Haze 应用即可启用完整页面。仓库没有复制商城、支付、账号后台或其他站点业务代码。
+代码按站点原有模块边界提取。前端文件使用 Nuxt 自动导入、`@nuxt/icon` 和工具页样式，后端目录包含可直接启动的 HazeJS 宿主层、Drizzle ORM 数据库连接、迁移、异常处理、限流和调度配置。仓库没有复制商城、支付、账号后台或其他站点业务代码。
 
 ## API 契约
 
@@ -27,7 +27,7 @@ Claude IP 风险检测及其专用前端、后端接口、组件和文案不在�
 
 ## AI 额度重置同步
 
-后台调度器每分钟执行一次同步。默认通过 `airesetalert.com` 的公开索引和 X oEmbed 获取公告。配置 `MADOU_RESET_X_BEARER` 后可改用官方 X timeline。生产部署需要按原应用接入 PostgreSQL/Drizzle 迁移，并为同步任务配置外部网络访问。
+后台调度器每分钟执行一次同步。默认通过 `airesetalert.com` 的公开索引和 X oEmbed 获取公告。配置 `MADOU_RESET_X_BEARER` 后可改用官方 X timeline。生产部署使用 PostgreSQL/Drizzle 迁移，并为同步任务配置外部网络访问。默认的 `memory://` 数据库仅适合本地开发和临时运行。
 
 ## 运行检查
 

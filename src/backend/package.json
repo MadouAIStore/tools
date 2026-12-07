@@ -1,0 +1,42 @@
+{
+  "name": "madouai-tools-backend",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "haze dev",
+    "dev:memory": "DATABASE_URL=memory:// haze dev",
+    "build": "haze build",
+    "start": "haze start",
+    "typecheck": "tsc --noEmit",
+    "routes": "haze route:list",
+    "db:migrate": "haze db:migrate",
+    "predev": "haze typegen",
+    "prebuild": "haze typegen",
+    "prestart": "haze typegen"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "@hazejs/core": "^0.3.0",
+    "@hazejs/orm": "^0.3.0",
+    "drizzle-orm": "^0.45.4",
+    "imapflow": "^2.10.13",
+    "pg": "^8.16.3",
+    "sanitize-html": "^2.17.0",
+    "socks": "^2.8.4",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@hazejs/cli": "^0.3.0",
+    "@hazejs/vite": "^0.3.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.4",
+    "@types/sanitize-html": "^2.16.0",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

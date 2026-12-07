@@ -1,0 +1,11 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+**/.haze
+**/dist
+**/.output
+**/.nuxt
+*.log
+deploy/.env
+.DS_Store

@@ -14,5 +14,5 @@ WORKDIR /app
 COPY --from=build /repo/src/web/.output ./.output
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD wget -qO- "http://127.0.0.1:${PORT}/tools/2fa" >/dev/null || exit 1
+  CMD wget -qO- "http://127.0.0.1:${PORT}/tools" >/dev/null || exit 1
 CMD ["node", ".output/server/index.mjs"]

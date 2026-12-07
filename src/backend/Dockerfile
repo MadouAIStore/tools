@@ -17,5 +17,5 @@ USER node
 VOLUME ["/app/storage"]
 EXPOSE 16556
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD wget -qO- "http://127.0.0.1:${PORT}/api/shop/tools/ai-resets" >/dev/null || exit 1
+  CMD wget -qO- "http://127.0.0.1:${PORT}/health/live" >/dev/null || exit 1
 CMD ["node", "index.mjs"]

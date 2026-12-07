@@ -7,15 +7,16 @@ COPY src/backend/package.json src/backend/
 RUN pnpm install --frozen-lockfile --filter madouai-tools-backend...
 COPY src/backend src/backend
 RUN pnpm --filter madouai-tools-backend build
+RUN pnpm deploy --legacy --filter madouai-tools-backend --prod /runtime
 
 FROM node:22-alpine
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=16556 TRUST_PROXY=true
 WORKDIR /app
-COPY --from=build /repo/src/backend/dist ./
+COPY --from=build /runtime ./
 RUN mkdir -p /app/storage && chown -R node:node /app
 USER node
 VOLUME ["/app/storage"]
 EXPOSE 16556
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD wget -qO- "http://127.0.0.1:${PORT}/health/live" >/dev/null || exit 1
-CMD ["node", "index.mjs"]
+CMD ["node", "dist/index.mjs"]

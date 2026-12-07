@@ -54,3 +54,32 @@ cd src/web
 pnpm install
 pnpm build
 ```
+
+## 独立安装、启动与部署
+
+仓库现在包含 `src/web` 与 `src/backend` 两个 workspace。首次安装依赖并启动开发服务：
+
+```bash
+corepack enable
+pnpm install
+pnpm dev
+```
+
+前端默认监听 `3000`，后端默认监听 `16556`。前端 API 地址可通过 `NUXT_PUBLIC_API_BASE` 指定，默认是同源 `/api`。
+
+生产构建与启动：
+
+```bash
+pnpm build
+pnpm start
+```
+
+Docker Compose 会启动 PostgreSQL、Haze 后端和 Nuxt 前端：
+
+```bash
+cp deploy/.env.example deploy/.env
+# 编辑 deploy/.env，至少替换 POSTGRES_PASSWORD 和 JWT_SECRET
+docker compose --env-file deploy/.env -f deploy/docker-compose.yml up --build -d
+```
+
+Compose 通过 `AUTO_MIGRATE=true` 在后端启动时执行数据库迁移，并将数据库和后端存储挂载为持久卷。`src/backend/Dockerfile` 依赖 Haze 构建产出的 `dist/index.mjs`，后端宿主层和数据库入口由后端包提供。

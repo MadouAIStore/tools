@@ -2,12 +2,22 @@
   "name": "madouai-tools",
   "version": "1.0.0",
   "private": false,
-  "description": "Open-source source export for the MadouAI public tools",
+  "description": "Standalone open-source MadouAI tools",
   "type": "module",
+  "packageManager": "pnpm@12.6.0",
   "scripts": {
+    "dev": "pnpm --parallel --filter madouai-tools-web --filter madouai-tools-backend run dev",
+    "dev:web": "pnpm --dir src/web dev",
+    "dev:backend": "pnpm --dir src/backend dev",
+    "build": "pnpm run build:web && pnpm run build:backend",
+    "build:web": "pnpm --dir src/web build",
+    "build:backend": "pnpm --dir src/backend build",
+    "start": "pnpm --parallel --filter madouai-tools-web --filter madouai-tools-backend run start",
+    "start:web": "pnpm --dir src/web preview",
+    "start:backend": "pnpm --dir src/backend start",
     "check:exclusions": "node --test tests/exclusions.test.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18.0"
   }
 }

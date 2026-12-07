@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-madouai_tools}
+      POSTGRES_USER: ${POSTGRES_USER:-madouai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: src/backend/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 16556
+      DATABASE_URL: postgres://${POSTGRES_USER:-madouai}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-madouai_tools}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      API_PORT: 16556
+      CORS_ORIGIN: ${PUBLIC_URL:-http://localhost:3000}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Shanghai}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deploy/.env}
+      MADOU_RESET_X_BEARER: ${MADOU_RESET_X_BEARER:-}
+      MAIL_CONFIG_JSON: '${MAIL_CONFIG_JSON:-{}}'
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - backend-storage:/app/storage
+    ports:
+      - "${BACKEND_PORT:-16556}:16556"
+
+  web:
+    build:
+      context: ..
+      dockerfile: src/web/Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      NUXT_PUBLIC_SITE_ORIGIN: ${PUBLIC_URL:-http://localhost:3000}
+      NUXT_PUBLIC_API_BASE: ${API_BASE:-http://localhost:16556/api}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+
+volumes:
+  postgres-data:
+  backend-storage:

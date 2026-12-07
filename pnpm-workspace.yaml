@@ -1,0 +1,5 @@
+packages:
+  - src/web
+  - src/backend
+allowBuilds:
+  esbuild: true

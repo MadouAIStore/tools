@@ -35,7 +35,9 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
     // x-locale：后端按它给出中文或英文的错误说明（后台的请求总是中文）
     const headers = new Headers(options.headers as HeadersInit | undefined)
     if (!headers.has('x-locale')) headers.set('x-locale', currentRequestLocale())
-    return await $fetch<T>(path, { baseURL: '/api', ...options, headers } as FetchOptions)
+    const config = useRuntimeConfig()
+    const baseURL = String(config.public.apiBase || '/api')
+    return await $fetch<T>(path, { baseURL, ...options, headers } as FetchOptions)
   } catch (error) {
     const response = (error as { response?: Response; data?: unknown }).response
     const data = (error as { data?: { code?: string; message?: string; details?: unknown } }).data

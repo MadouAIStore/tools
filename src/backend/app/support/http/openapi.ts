@@ -9,12 +9,11 @@ export const openApiConfig: OpenAPIConfig = {
   ui: 'scalar',
   envelope: false,
   info: {
-    title: 'Pay Card API',
-    description: '商城前台（/api/shop）与支付回调（/api/pay）公开；后台接口（/api/admin）需要 `Authorization: Bearer <token>`',
+    title: 'MadouAI Tools API',
+    description: '公开工具接口，包括 AI 额度重置、Outlook 取件和 Gmail 取件。',
     version: '1.0.0',
   },
-  securitySchemes: { bearer: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } },
-  include: route => route.path.startsWith('/api/'),
+  include: route => route.path.startsWith('/api/shop/tools/'),
 }
 
 /**
